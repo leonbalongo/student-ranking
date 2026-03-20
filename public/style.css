@@ -1,0 +1,351 @@
+:root {
+    --bg: #8c9299; --sidebar: #0b4703; --card: #8b8989;
+    --primary: #4f46e5; --text: #1e293b; --border: #e2e8f0;
+}
+[data-theme="dark"] {
+    --bg: #0f172a; --sidebar: #1e293b; --card: #1e293b;
+    --primary: #818cf8; --text: #f8fafc; --border: #334155;
+}
+
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); margin: 0; }
+.dashboard { display: flex; min-height: 100vh; }
+
+.sidebar { width: 240px; background: var(--sidebar); padding: 2rem; border-right: 1px solid var(--border); }
+.content { flex: 1; padding: 2rem; }
+
+.card { background: var(--card); border-radius: 12px; padding: 1.5rem; border: 1px solid var(--border); box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+
+
+/* Container helps keep words together */
+.blur-text-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem; /* Space between words */
+}
+
+/* Each word starts hidden and blurry */
+.blur-word {
+    display: inline-block;
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(-20px); /* Direction: Top */
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); /* Professional easing */
+    will-change: transform, filter, opacity;
+}
+
+/* This class is added by JS to trigger the move */
+.blur-word.animate {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+}
+
+
+
+/* Pro Buttons */
+.btn-primary { background: var(--primary); color: white; border: none; padding: 12px; border-radius: 8px; cursor: pointer; width: 100%; font-weight: 600; }
+.btn-star { background: transparent; border: 1px solid var(--border); padding: 8px 16px; border-radius: 20px; color: var(--text); cursor: pointer; transition: 0.3s; }
+.btn-star:hover { border-color: var(--primary); color: var(--primary); }
+
+.badge {
+    background: rgba(79, 70, 229, 0.1);
+    color: var(--primary);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.8rem;
+}
+
+.id-subtext {
+    display: block;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+/* style.css */
+
+.nav-btn.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+
+.nav-btn {
+    transition: all 0.2s ease;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 15px;
+    width: 100%;
+    text-align: left;
+    cursor: pointer;
+    background: transparent;
+    color: var(--text-secondary);
+}
+
+/* Table Styling */
+table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+th { text-align: left; padding: 12px; border-bottom: 2px solid var(--border); font-size: 0.85rem; color: #64748b; }
+td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 0.9rem; }
+
+/* Star Animation */
+.star-particle {
+    position: fixed; pointer-events: none;
+    animation: explode 0.8s ease-out forwards;
+    font-size: 14px; color: var(--primary);
+}
+@keyframes explode {
+    0% { transform: translate(0,0) scale(1); opacity: 1; }
+    100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
+
+
+/* Modal Overlay - Dims the background */
+.modal-overlay {
+    display: none; /* Hidden by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The Modal Card */
+.modal-card {
+    background: var(--bg-card);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 400px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+    border: 1px solid var(--border);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    margin-bottom: 5px;
+    color: var(--text-secondary);
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--bg-main);
+    color: var(--text-primary);
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-secondary);
+}
+
+
+#main-heading {
+    margin-bottom: 2rem;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    /* This ensures the flexbox animation we built works correctly */
+    display: flex;
+    flex-wrap: wrap;
+}
+
+/* style.css */
+#dynamic-message {
+    display: inline-block;
+    color: var(--primary);
+    filter: blur(0px);
+    opacity: 1;
+    transform: translateY(0);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The "Hidden" state */
+#dynamic-message.fade-out {
+    filter: blur(10px);
+    opacity: 0;
+    transform: translateY(10px);
+}
+ 
+.welcome-container {
+    margin-bottom: 2rem;
+}
+
+.rerun-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-secondary);
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.rerun-btn:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    transform: rotate(-180deg); /* Cool spin effect on hover */
+}
+
+#main-heading {
+    font-size: 2.5rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+}
+
+.cursor {
+    color: var(--primary);
+    animation: blink 0.8s infinite;
+    margin-left: 4px;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* Optional: Add a slight blur to the letters as they appear */
+.typing-letter {
+    animation: fadeInBlur 0.3s forwards;
+}
+
+@keyframes fadeInBlur {
+    from { filter: blur(4px); opacity: 0; }
+    to { filter: blur(0px); opacity: 1; }
+}
+
+
+/* Container for the Typewriter */
+.heading-wrapper {
+    background: rgba(255, 255, 255, 0.05); /* Subtle glass effect */
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 10px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: inline-flex; /* Shrinks to fit text */
+    margin-bottom: 30px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+}
+
+#main-heading {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #ffffff; /* Contrast for Dark Mode */
+    margin: 0;
+    letter-spacing: -1px;
+}
+
+#typewriter-text {
+    /* 1. The Gradient */
+    background: linear-gradient(to right, #6366f1, #a855f7);
+    
+    /* 2. The "Clipping" Logic (Order Matters) */
+    background-clip: text;             /* Standard property */
+    -webkit-background-clip: text;     /* Safari/Chrome prefix */
+    
+    /* 3. The Transparency */
+    color:#3f3f46;                /* Fallback for older browsers */
+    -webkit-text-fill-color:#3f3f46; 
+    
+    /* 4. Layout Fix */
+    display: inline-block;             /* Essential for backgrounds on spans */
+    vertical-align: bottom;
+}
+
+.cursor {
+    color: #a855f7;
+    font-weight: 200;
+    margin-left: 5px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+
+.rerun-btn {
+    background: #2d2d30;
+    color: #94a3b8;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    font-size: 1.1rem;
+}
+
+.rerun-btn:hover {
+    background: #3f3f46;
+    color: #ffffff;
+    transform: rotate(-45deg); /* Slight tilt on hover */
+    border-color: #6366f1;
+}
+
+.rerun-btn:active {
+    transform: scale(0.9); /* Squish effect when clicked */
+}
+
+.content-header {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start; /* Aligns to left like a dashboard */
+    padding: 20px 0;
+}
+
+#typewriter-text {
+    color: #6366f1; /* Fallback color so it's visible if the gradient fails */
+    display: inline-block;
+    min-width: 2px; /* Prevents the cursor from jumping */
+}

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <title>EduMetrics Pro | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<div class="heading-wrapper">
+    <h1 id="main-heading">
+        <span id="typewriter-text">&nbsp;</span>
+        <span class="cursor">|</span>
+    </h1>
+    <button class="rerun-btn" onclick="restartTypewriter()">EduMetrics Pro</button>
+</div>
+
+
+    <div class="welcome-container">
+    <h1 id="main-headings">
+        <span id="greeting-text">Hello</span>, 
+        <span id="dynamic-message">Welcome to EduMetrics</span>
+    </h1>
+
+</div>
+<body>
+
+    <h1 id="main-heading" class="blur-text-container text-2xl mb-8">
+    Student Management Pro
+</h1>
+    <div class="dashboard">
+        <aside class="sidebar">
+            <div class="logo">✦ EduMetrics</div>
+            <nav>
+                <button class="nav-btn active" onclick="showOverview()">Overview</button>
+                <button class="nav-btn" onclick="toggleTheme()">Dark Mode</button>
+            </nav>
+        </aside>
+
+        <main class="content">
+            <header class="top-header">
+                <input type="text" id="searchInput" placeholder="Search students..." oninput="fetchStudents()">
+                <div class="sort-actions">
+                    <button class="btn-star" onclick="triggerSort('name', 'asc')">Name A-Z</button>
+                    <button class="btn-star" onclick="triggerSort('marks', 'desc')">Top Marks</button>
+                </div>
+            </header>
+
+            <div class="dashboard-container">
+    
+    <aside class="sidebar"> ... </aside>
+
+    <main class="main-content">
+        <h1 id="main-heading">EduMetrics Student Dashboard</h1>
+        
+        <div class="stats-overview">
+            </div>
+
+        <div class="table-container">
+            </div>
+    </main>
+</div>
+
+            <div class="grid">
+                <section class="card form-section">
+                    <h3>Register Student</h3>
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Full Name">
+                        <input type="email" id="email" placeholder="Email Address">
+                        <input type="number" id="marks" placeholder="Marks (0-100)">
+                        <input type="tel" id="phone" placeholder="Phone Number">
+                        <button class="btn-primary" onclick="addStudent()">Save Record</button>
+                    </div>
+                </section>
+
+                <section class="card table-section">
+                    <h3>Student Directory</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Marks</th>
+                                <th>Contact</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentTableBody"></tbody>
+                    </table>
+                </section>
+            </div>
+        </main>
+    </div>
+   
+</div>
+    <div id="starField"></div>
+    <script src="script.js"></script>
+
+    
+</body>
+</html>
